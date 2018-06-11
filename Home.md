@@ -10,6 +10,7 @@
   * Use `A.toB` rather than `B.ofA` as follows
   * Use `List.collect f xs` rather than `List.concat (List.map f xs)`
   * Use `List.map (g >> f) xs` rather than `List.map f (List.map g xs)`
+  * Use %A rather than %s to double-quote a string if the string can be empty.
 
 Recommended|Not recommended
 ---|---
@@ -167,11 +168,13 @@ match person with
 
 ## Exceptions
 * [failwith](https://docs.microsoft.com/dotnet/articles/fsharp/language-reference/exception-handling/the-failwith-function)
-* [failwithf](https://msdn.microsoft.com/en-us/visualfsharpdocs/conceptual/extratopleveloperators.failwithf%5B't%2C'result%5D-function-%5Bfsharp%5D)
+```fsharp
+sprintf "Something went wrong with %A." var1 |> failwith
+```
 * [invalidArg](https://docs.microsoft.com/dotnet/articles/fsharp/language-reference/exception-handling/the-invalidArg-function)
 ```fsharp
-invalidArg "var1" (sprintf "Must be foo, but was %s." var1)
-invalidArg "var1" (sprintf "Must be %s, but was %s." (toUnionCase UnionCase1) (toUnionCase var1))
+invalidArg "var1" (sprintf "Must be foo, but was %A." var1)
+invalidArg "var1" (sprintf "Must be %A, but was %A." (toUnionCase UnionCase1) (toUnionCase var1))
 ```
 * [invalidOp](https://msdn.microsoft.com/visualfsharpdocs/conceptual/operators.invalidop%5b%27t%5d-function-%5bfsharp%5d)
 * [nullArg](https://msdn.microsoft.com/visualfsharpdocs/conceptual/operators.nullarg%5b%27t%5d-function-%5bfsharp%5d)
