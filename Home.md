@@ -136,7 +136,7 @@ match person with
 # References
 ## fsharp.org
 * [F# Language Specification](http://fsharp.org/specs/language-spec)
-* [F# Component Design Guidelines](http://fsharp.org/specs/component-design-guidelines)
+* [F# style guide](https://docs.microsoft.com/en-us/dotnet/fsharp/style-guide)
 * [Learning F#](http://fsharp.org/learn.html)
 
 ## Docs
